@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · Sección calculadora de riesgo</title>
+<!-- Página contenedora SOLO para previsualizar la sección tal como se verá dentro
+     del sitio. No forma parte del entregable: lo que se pega en la web real es
+     seccion-calculadora.html (+ su css y su js). -->
+<style>
+  :root{ --tinta:#12324F; --gris:#5A6672; --borde:#D7DFE4; }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:#fff; color:var(--tinta);
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:15px; line-height:1.5;
+  }
+  .sitio-barra{
+    display:flex; align-items:center; justify-content:space-between; gap:18px;
+    padding:14px 28px; border-bottom:1px solid var(--borde);
+  }
+  .sitio-marca{font-weight:650; letter-spacing:.02em}
+  .sitio-nav{display:flex; gap:18px; font-size:13px; color:var(--gris)}
+  .sitio-nav a{color:var(--gris); text-decoration:none}
+  .sitio-nav a[aria-current]{color:var(--tinta); border-bottom:2px solid var(--tinta); padding-bottom:2px}
+  .sitio-contenido{max-width:1180px; margin:0 auto; padding:28px}
+  .sitio-pie{padding:22px 28px 48px; font-size:12px; color:var(--gris); text-align:center}
+</style>
+</head>
+<body>
+
+<header class="sitio-barra">
+  <span class="sitio-marca">Observatorio Financiero</span>
+  <nav class="sitio-nav">
+    <a href="#">Inicio</a>
+    <a href="#">Metodología</a>
+    <a href="#" aria-current="page">Calculadora</a>
+  </nav>
+</header>
+
+<main class="sitio-contenido">
+<!-- ==================== INICIO: fragmento a pegar ==================== -->
+<link rel="stylesheet" href="seccion-calculadora.css">
+
+<section class="crs" id="calculadora-riesgo" data-api="" aria-labelledby="crs-titulo">
+  <div class="crs-cabecera">
+    <p class="crs-eyebrow">Modelo SIIS · Supersociedades</p>
+    <h2 class="crs-titulo" id="crs-titulo">Calculadora de riesgo de deterioro financiero</h2>
+    <p class="crs-lead">
+      Estima la probabilidad de que una empresa entre en deterioro financiero el año siguiente
+      (EBITDA y flujo de caja libre negativos). Modelo entrenado con el panel SIIS – Supersociedades
+      2017–2024 y validado con cortes temporales.
+    </p>
+    <ul class="crs-badges">
+      <li id="crs-b-modelo">Modelo</li>
+      <li id="crs-b-umbral">Umbral</li>
+      <li id="crs-b-test">Desempeño en test</li>
+    </ul>
+  </div>
+
+  <div class="crs-grid">
+    <form class="crs-panel" id="crs-form" novalidate>
+      <p class="crs-panel-titulo">Datos de la empresa</p>
+      <div class="crs-cuerpo">
+        <div class="crs-fila">
+          <div>
+            <label for="crs-anio">Año de referencia (t)</label>
+            <select id="crs-anio"></select>
+          </div>
+          <div>
+            <label for="crs-sector">Actividad (división CIIU)</label>
+            <select id="crs-sector"></select>
+          </div>
+          <div>
+            <label for="crs-unidad">Unidad de las cifras</label>
+            <select id="crs-unidad">
+              <option value="miles" selected>Miles de pesos</option>
+              <option value="pesos">Pesos</option>
+              <option value="millones">Millones de pesos</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="crs-anios"></div>
+
+        <div class="crs-acciones">
+          <button type="submit" class="crs-btn crs-btn--primario" id="crs-calcular">Calcular riesgo</button>
+          <button type="button" class="crs-btn crs-btn--secundario crs-is-oculto" id="crs-ejemplo">
+            Cargar ejemplo
+          </button>
+          <span class="crs-nota">Escriba las cifras sin separadores de miles.</span>
+        </div>
+
+        <p class="crs-error crs-is-oculto" id="crs-error" role="alert"></p>
+      </div>
+    </form>
+
+    <aside class="crs-panel crs-panel--resultado">
+      <p class="crs-panel-titulo">Resultado</p>
+      <div class="crs-cuerpo" id="crs-resultado" aria-live="polite">
+        <p class="crs-vacio">
+          Complete los tres años de estados financieros y pulse <strong>Calcular riesgo</strong>.
+          El modelo necesita la trayectoria: compara el año t con t-1 y t-2 y calcula rachas de
+          tres años.
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script src="seccion-calculadora.js" defer></script>
+<!-- ===================== FIN: fragmento a pegar ===================== -->
+</main>
+
+<footer class="sitio-pie">Vista previa de la sección · el resto de la página es un contenedor de prueba</footer>
+
+</body>
+</html>

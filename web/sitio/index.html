@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#EAF2F4" />
+    <title>Seminario investigativo — Riesgo de insolvencia empresarial</title>
+    <meta
+      name="description"
+      content="Proyecto de investigación sobre riesgo de insolvencia empresarial, Flujo de Caja Libre y Machine Learning en grandes empresas de Colombia reportadas en el SIIS."
+    />
+    <link rel="icon" href="static/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="static/styles.css?v=20261128w" />
+    <script src="static/ui.js?v=20261124j" defer></script>
+    <script src="static/calculadora.js?v=20261124h" defer></script>
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient-mint"></div>
+      <div class="ambient-navy"></div>
+      <div class="ambient-lower"></div>
+    </div>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <header class="nav-wrap">
+      <nav class="navbar glass" aria-label="Navegación principal">
+        <a
+          class="project-identity"
+          href="#home"
+          aria-label="Inicio"
+        >
+          <svg
+            class="project-mark"
+            viewBox="0 0 48 48"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="nav-mint" x1="4" y1="7" x2="43" y2="42">
+                <stop stop-color="#00D2B8" />
+                <stop offset="1" stop-color="#6FFFE9" />
+              </linearGradient>
+            </defs>
+            <circle
+              cx="24"
+              cy="24"
+              r="20"
+              stroke="url(#nav-mint)"
+              stroke-width="2.2"
+            />
+            <path
+              d="M13 17 21 25 26 21 35 31M28 31H35V24"
+              stroke="url(#nav-mint)"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+        <div class="nav-links">
+          <a href="#home" class="active" aria-current="location">Home</a>
+          <a href="#calculadora">Calculadora</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <span class="nav-indicator" aria-hidden="true"></span>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <section id="home" class="home section-anchor">
+        <div class="container hero">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="status-dot"></span> FINANZAS + DATOS · COLOMBIA
+            </div>
+            <h1 class="hero-title" id="hero-title" data-state="primary">
+              <span class="hero-message hero-message--primary" data-hero-message="primary">
+                Una mirada clara<br />al riesgo de<br /><span class="hero-highlight">insolvencia.</span>
+              </span>
+              <span class="hero-message hero-message--question" data-hero-message="question" aria-hidden="true">
+                <span class="hero-question-line">¿Y si pudieras</span>
+                <span class="hero-question-line">ver la <span class="hero-risk-word">crisis</span></span>
+                <span class="hero-question-line">antes de que llegue?</span>
+              </span>
+            </h1>
+            <a class="hero-discover-link is-visible" href="#about" aria-label="Acerca del proyecto">
+              <span class="hero-cta-label">Acerca del proyecto</span><span class="hero-cta-arrow" aria-hidden="true">→</span>
+            </a>
+            <p class="hero-description">
+              El <strong>Flujo de Caja Libre</strong> como señal de salud
+              financiera. Un enfoque de Machine Learning para estudiar el riesgo
+              empresarial en las grandes empresas de Colombia reportadas en el
+              SIIS.
+            </p>
+            <div class="hero-caption">
+              <span></span> Efectivo. Liquidez. Decisiones informadas.
+            </div>
+          </div>
+          <div
+            class="hero-stage"
+            aria-label="Representación visual del enfoque financiero"
+          >
+            <div class="stage-orb mint-orb" aria-hidden="true"></div>
+            <div class="stage-orb navy-orb" aria-hidden="true"></div>
+            <div class="back-sheet glass" aria-hidden="true"></div>
+            <div
+              class="overview-card glass-dark"
+              role="button"
+              tabindex="0"
+              aria-label="Acercar la tarjeta Lo que revela el efectivo"
+              aria-expanded="false"
+            >
+              <div class="overview-top">
+                <span class="small-label">PERSPECTIVA FINANCIERA</span
+                ><span class="glass-badge"
+                  ><span class="status-dot"></span> FLUJO DE CAJA</span
+                >
+              </div>
+              <h2 id="overview-title">Lo que revela<br />el efectivo.</h2>
+              <div class="overview-center">
+                <div class="fcl-ring">
+                  <svg viewBox="0 0 180 180" aria-hidden="true">
+                    <circle
+                      cx="90"
+                      cy="90"
+                      r="71"
+                      fill="none"
+                      stroke="rgba(255,255,255,.13)"
+                      stroke-width="1"
+                    />
+                    <circle
+                      cx="90"
+                      cy="90"
+                      r="60"
+                      fill="none"
+                      stroke="rgba(255,255,255,.12)"
+                      stroke-width="7"
+                    />
+                    <circle
+                      cx="90"
+                      cy="90"
+                      r="60"
+                      fill="none"
+                      stroke="#6FFFE9"
+                      stroke-width="7"
+                      stroke-dasharray="270 377"
+                      stroke-linecap="round"
+                      transform="rotate(-110 90 90)"
+                    />
+                    <circle
+                      cx="90"
+                      cy="90"
+                      r="46"
+                      fill="none"
+                      stroke="rgba(255,255,255,.12)"
+                      stroke-dasharray="2 5"
+                    />
+                  </svg>
+                  <div><strong>FCL</strong><span>VARIABLE CENTRAL</span></div>
+                </div>
+                <div class="concept-list">
+                  <span><i></i>Generación de efectivo</span
+                  ><span><i></i>Capacidad de inversión</span
+                  ><span><i></i>Presión financiera</span>
+                </div>
+              </div>
+              <div class="concept-chart">
+                <div>
+                  <span>La caja como señal temprana</span
+                  ><small>REPRESENTACIÓN VISUAL</small>
+                </div>
+                <svg
+                  viewBox="0 0 380 86"
+                  role="img"
+                  aria-label="Gráfica conceptual del flujo de caja, sin datos empresariales"
+                >
+                  <defs>
+                    <linearGradient id="line-fill" x1="0" y1="0" x2="0" y2="1">
+                      <stop stop-color="#6FFFE9" stop-opacity=".27" />
+                      <stop offset="1" stop-color="#6FFFE9" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M0 25H380M0 55H380M0 85H380"
+                    stroke="rgba(255,255,255,.1)"
+                    stroke-dasharray="2 5"
+                  />
+                  <path
+                    d="M0 72C24 76 32 40 54 44S85 58 108 36S144 58 164 34S196 38 218 20S258 39 280 16S311 27 336 9S365 19 380 5V86H0Z"
+                    fill="url(#line-fill)"
+                  />
+                  <path
+                    d="M0 72C24 76 32 40 54 44S85 58 108 36S144 58 164 34S196 38 218 20S258 39 280 16S311 27 336 9S365 19 380 5"
+                    fill="none"
+                    stroke="#8AFFF0"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+            </div>
+            <a
+              class="source-card glass"
+              href="https://siis.ia.supersociedades.gov.co/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Consultar el Sistema Integrado de Información Societaria (SIIS)"
+            >
+              <div class="source-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <ellipse cx="12" cy="5" rx="7" ry="3" />
+                  <path d="M5 5v14c0 4 14 4 14 0V5M5 12c0 4 14 4 14 0" />
+                </svg>
+              </div>
+              <div>
+                <strong>SIIS</strong><span>Información empresarial</span>
+              </div>
+              <span class="source-plus" aria-hidden="true">↗</span>
+            </a>
+            <div class="insight-card glass">
+              <span class="insight-symbol" aria-hidden="true">↘</span>
+              <div>
+                <span class="small-label">UNA MIRADA MÁS COMPLETA</span
+                ><strong>Más allá de la utilidad contable.</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="container context-row">
+          <article class="context-card glass">
+            <span class="context-index">01 /</span>
+            <div>
+              <h3>Flujo de Caja Libre</h3>
+              <p>El efectivo después de invertir.</p>
+            </div>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M4 4v16h16M8 14l4-5 4 3 4-7" />
+            </svg>
+          </article>
+          <article class="context-card glass">
+            <span class="context-index">02 /</span>
+            <div>
+              <h3>Grandes empresas</h3>
+              <p>El contexto empresarial colombiano.</p>
+            </div>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 21V7h7v14M11 21V3h9v18M2 21h20M7 10v1m0 3v1m8-9v1m3-1v1m-3 3v1m3-1v1m-3 3v1m3-1v1"
+              />
+            </svg>
+          </article>
+          <article class="context-card glass">
+            <span class="context-index">03 /</span>
+            <div>
+              <h3>Machine Learning</h3>
+              <p>Patrones que ayudan a anticipar.</p>
+            </div>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <circle cx="6" cy="6" r="2" />
+              <circle cx="18" cy="6" r="2" />
+              <circle cx="12" cy="18" r="2" />
+              <path d="m7 8 4 8m6-8-4 8M8 6h8" />
+            </svg>
+          </article>
+        </div>
+        <div class="container section-divider">
+          <span>SEMINARIO INVESTIGATIVO</span
+          ><span>Explora el proyecto <span aria-hidden="true">↓</span></span>
+        </div>
+      </section>
+      <section id="calculadora" class="calculator-section section-anchor" data-api="">
+        <div class="section-glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">
+                <span class="section-number">01</span> CALCULADORA
+              </div>
+              <h2>Tus cifras.<br /><span>Una lectura más clara.</span></h2>
+            </div>
+            <p>
+              Estimación de deterioro financiero con el modelo entrenado sobre el
+              panel SIIS – Supersociedades. Se necesitan tres años consecutivos de
+              la misma empresa.
+            </p>
+          </div>
+          <div class="calculator-layout">
+            <form class="calculator-form glass" id="calculator-form" novalidate>
+              <div class="panel-heading">
+                <div>
+                  <h3>Información financiera</h3>
+                  <p>Misma empresa · tres años consecutivos (t-2, t-1, t).</p>
+                </div>
+                <span class="glass-badge light" id="unidad-badge">MILES DE COP</span>
+              </div>
+              <fieldset>
+                <legend><span>01</span> Contexto del periodo</legend>
+                <div class="field-grid field-grid--3">
+                  <div class="field">
+                    <label for="anio">Año de referencia (t)</label>
+                    <div class="input-wrap">
+                      <select id="anio"></select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="sector">Actividad (división CIIU)</label>
+                    <div class="input-wrap">
+                      <select id="sector"></select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="unidad">Unidad de las cifras</label>
+                    <div class="input-wrap">
+                      <select id="unidad">
+                        <option value="miles" selected>Miles de pesos</option>
+                        <option value="millones">Millones de pesos</option>
+                        <option value="pesos">Pesos</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+              <div
+                class="year-tabs"
+                id="year-tabs"
+                role="tablist"
+                aria-label="Año de los estados financieros"
+              ></div>
+              <div id="year-panels"></div>
+              <div class="fcl-summary">
+                <div>
+                  <span class="status-dot"></span
+                  ><span>Flujo de Caja Libre <small id="fcl-year"></small></span>
+                </div>
+                <strong id="live-fcl">— <small id="fcl-unit">MIL COP</small></strong>
+              </div>
+              <button
+                class="button button-primary button-glass full-width"
+                type="submit"
+                id="calcular"
+              >
+                Calcular riesgo <span aria-hidden="true">↗</span>
+              </button>
+              <div class="examples" id="ejemplos" hidden>
+                <p class="examples-title">Ejemplos para probar</p>
+                <p class="examples-note">
+                  <span class="examples-key is-sim">Perfil simulado</span> cifras
+                  ilustrativas, no corresponden a una empresa real.
+                  <span class="examples-key is-real">Caso real SIIS</span> panel
+                  anonimizado del SIIS.
+                </p>
+                <div class="examples-list" id="ejemplos-lista"></div>
+              </div>
+              <button class="button-quiet" type="button" id="importar">
+                Importar CSV
+              </button>
+              <input type="file" id="archivo-csv" accept=".csv,text/csv" hidden />
+              <p class="form-ok" id="csv-estado" hidden></p>
+              <details class="csv-help">
+                <summary>Formato del CSV</summary>
+                <p>
+                  Una fila por año y una columna por cifra:
+                  <code
+                    >anio, ingresos, utilidad_op, utilidad_neta, dya, cfo,
+                    capex_ppe, capex_int, activos, activos_corr, pasivos,
+                    pasivos_corr, patrimonio</code
+                  >. Acepta <code>;</code>, <code>,</code> o tabulaciones, y
+                  cifras con separadores de miles. No hace falta que las
+                  columnas vengan en ese orden. Si no incluye la columna
+                  <code>unidad</code>, se toma del sufijo del encabezado, por
+                  ejemplo <code>Ingresos (millones COP)</code>.
+                </p>
+              </details>
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+              <p class="design-note">
+                Los tres años son necesarios: el modelo compara la trayectoria.
+                Las cifras no se almacenan.
+              </p>
+            </form>
+            <aside
+              class="result-panel glass"
+              id="result-panel"
+              aria-label="Resultado del modelo"
+            >
+              <div class="panel-heading">
+                <span class="small-label">LECTURA FINANCIERA</span
+                ><span class="glass-badge light">RESULTADO</span>
+              </div>
+              <h3>Riesgo de insolvencia</h3>
+              <p class="result-caption" id="result-caption">
+                El resultado de tu modelo, en una sola mirada.
+              </p>
+              <div class="result-gauge">
+                <svg viewBox="0 0 280 160" aria-hidden="true">
+                  <path
+                    d="M25 140a115 115 0 0 1 230 0"
+                    fill="none"
+                    stroke="rgba(10,25,47,.1)"
+                    stroke-width="12"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    id="result-arc"
+                    d="M25 140a115 115 0 0 1 230 0"
+                    fill="none"
+                    stroke="#00A88F"
+                    stroke-width="12"
+                    stroke-linecap="round"
+                    pathLength="100"
+                    stroke-dasharray="0 100"
+                  />
+                </svg>
+                <div class="gauge-value">
+                  <strong id="result-probability">—</strong><span>%</span>
+                </div>
+                <div class="gauge-labels">
+                  <span>Menor riesgo</span><span>Mayor riesgo</span>
+                </div>
+              </div>
+              <span class="result-state" id="result-risk" data-state="empty"
+                >Sin resultado</span
+              >
+              <p
+                class="result-interpretation"
+                id="result-interpretation"
+                aria-live="polite"
+              >
+                Complete los tres años de estados financieros y pulse
+                <strong>Calcular riesgo</strong>. El porcentaje corresponde a la
+                probabilidad de deterioro en el año siguiente.
+              </p>
+              <div class="result-metrics">
+                <div>
+                  <span>Flujo de caja libre / activos</span
+                  ><strong id="metric-fcl">—</strong>
+                </div>
+                <div>
+                  <span>Liquidez corriente</span
+                  ><strong id="metric-liquidity">—</strong>
+                </div>
+                <div>
+                  <span>Endeudamiento</span><strong id="metric-debt">—</strong>
+                </div>
+                <div>
+                  <span>Margen EBITDA</span><strong id="metric-margin">—</strong>
+                </div>
+              </div>
+              <div class="result-extra" id="result-extra" hidden></div>
+              <div class="driver-block" id="driver-block" hidden>
+                <span class="small-label">QUÉ MUEVE EL RESULTADO</span>
+                <ul class="driver-list" id="driver-list"></ul>
+              </div>
+              <div class="result-bottom">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 11v6M12 7h.01" /></svg
+                ><span
+                  >Mide deterioro financiero (EBITDA y flujo de caja libre
+                  negativos en t+1), no insolvencia legal.</span
+                >
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section id="about" class="about-section section-anchor">
+        <div class="container about-layout">
+          <div class="about-copy">
+            <div class="eyebrow">
+              <span class="section-number">02</span> ACERCA DEL PROYECTO
+            </div>
+            <h2>La utilidad no cuenta<br /><span>toda la historia.</span></h2>
+            <p>
+              Una empresa puede reportar ganancias y enfrentar dificultades para
+              atender sus obligaciones. Por eso, observar la generación y
+              disponibilidad de efectivo complementa la lectura de las métricas
+              contables.
+            </p>
+            <p>
+              El proyecto estudia el riesgo de insolvencia en grandes empresas
+              de Colombia, con el <strong>Flujo de Caja Libre</strong> como
+              variable central y la información del
+              <strong
+                >Sistema Integrado de Información Societaria (SIIS)</strong
+              >
+              como fuente de análisis.
+            </p>
+            <a
+              class="text-link"
+              href="https://siis.ia.supersociedades.gov.co/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Consultar la fuente oficial <span aria-hidden="true">↗</span></a
+            >
+            <div class="about-quote">
+              <span aria-hidden="true">“</span>
+              <p>
+                No solo cuánto gana una empresa,<br /><strong
+                  >sino cuánto efectivo puede generar.</strong
+                >
+              </p>
+            </div>
+          </div>
+          <div class="method-stage">
+            <div class="method-orb" aria-hidden="true"></div>
+            <div class="method-card glass">
+              <span class="method-number">01</span>
+              <div>
+                <span class="small-label">EL CONTEXTO</span>
+                <h3>Información empresarial</h3>
+                <p>
+                  Datos financieros del SIIS, comparables por empresa, sector y
+                  periodo.
+                </p>
+              </div>
+            </div>
+            <div class="method-card glass">
+              <span class="method-number">02</span>
+              <div>
+                <span class="small-label">LAS SEÑALES</span>
+                <h3>Caja, liquidez y deuda</h3>
+                <p>
+                  Variables que conectan la operación con la capacidad
+                  financiera.
+                </p>
+              </div>
+            </div>
+            <div class="method-card glass">
+              <span class="method-number">03</span>
+              <div>
+                <span class="small-label">EL ENFOQUE</span>
+                <h3>Machine Learning</h3>
+                <p>
+                  Aprendizaje de patrones para el análisis predictivo del
+                  riesgo.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="contact" class="contact-section section-anchor">
+        <div class="container contact-shell glass">
+          <div class="contact-copy">
+            <div class="eyebrow">
+              <span class="section-number">03</span> CONTACTO
+            </div>
+            <h2>
+              Una conversación<br />puede abrir <span>perspectivas.</span>
+            </h2>
+            <p>
+              Un espacio para empresas visitantes y asistentes al seminario que
+              quieran conocer el proyecto o compartir una pregunta.
+            </p>
+            <div class="seminar-details">
+              <span class="small-label">SEMINARIO INVESTIGATIVO</span
+              ><strong>Riesgo de insolvencia empresarial</strong
+              ><span>Flujo de Caja Libre · Colombia</span>
+            </div>
+          </div>
+          <form class="contact-form" id="contact-form">
+            <div class="field-grid">
+              <div class="field">
+                <label for="contact-name">Nombre completo</label
+                ><input id="contact-name" name="name" placeholder="Tu nombre" />
+              </div>
+              <div class="field">
+                <label for="contact-company">Empresa</label
+                ><input
+                  id="contact-company"
+                  name="company"
+                  placeholder="Tu empresa"
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label for="contact-email">Correo electrónico</label
+              ><input
+                id="contact-email"
+                type="email"
+                name="email"
+                placeholder="nombre@empresa.com"
+              />
+            </div>
+            <div class="field">
+              <label for="contact-message">Tu consulta</label
+              ><textarea
+                id="contact-message"
+                name="message"
+                placeholder="¿Qué te gustaría conocer del proyecto?"
+                rows="4"
+              ></textarea>
+            </div>
+            <button class="button button-primary full-width" type="submit">
+              Enviar consulta <span aria-hidden="true">↗</span>
+            </button>
+            <p class="design-note">
+              Formulario visual · Sin envío configurado.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="project-identity">
+          <svg
+            class="project-mark"
+            viewBox="0 0 48 48"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="footer-mint" x1="4" y1="7" x2="43" y2="42">
+                <stop stop-color="#00D2B8" />
+                <stop offset="1" stop-color="#6FFFE9" />
+              </linearGradient>
+            </defs>
+            <circle
+              cx="24"
+              cy="24"
+              r="20"
+              stroke="url(#footer-mint)"
+              stroke-width="2.2"
+            />
+            <path
+              d="M13 17 21 25 26 21 35 31M28 31H35V24"
+              stroke="url(#footer-mint)"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          ><span>SEMINARIO<br /><strong>INVESTIGATIVO</strong></span>
+        </div>
+        <p>Datos con contexto. Una mirada financiera más clara.</p>
+        <span>Colombia · Proyecto de investigación</span>
+      </div>
+    </footer>
+    <div class="toast glass-dark" id="toast" role="status" hidden></div>
+  </body>
+</html>

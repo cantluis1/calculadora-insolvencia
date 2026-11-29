@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: calculadora-insolvencia
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/contexto
+    autoDeploy: true

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de riesgo de deterioro financiero</title>
+<style>
+  :root{
+    --navy:#12324F; --teal:#1E7F78; --gray:#5A6672;
+    --light:#EDF1F4; --rule:#C7D0D7; --mint:#8FC6C1;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--light); color:var(--navy);
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:15px; line-height:1.45;
+  }
+  header{background:var(--navy); color:#fff; padding:26px 32px 22px}
+  header h1{margin:0; font-size:23px; font-weight:600; letter-spacing:.2px}
+  header p{margin:6px 0 0; color:var(--mint); font-size:13.5px; max-width:900px}
+  .badges{margin-top:14px; display:flex; gap:10px; flex-wrap:wrap}
+  .badge{font-size:12px; padding:5px 11px; border:1px solid rgba(143,198,193,.45);
+         border-radius:999px; color:#cfdfe6}
+  main{max-width:1240px; margin:0 auto; padding:24px 32px 56px;
+       display:grid; grid-template-columns:minmax(0,1.35fr) minmax(320px,.9fr); gap:22px; align-items:start}
+  @media (max-width:980px){ main{grid-template-columns:1fr; padding:18px} }
+
+  .panel{background:#fff; border:1px solid var(--rule); border-radius:10px}
+  .panel > h2{margin:0; padding:15px 20px; font-size:14px; font-weight:600; letter-spacing:.6px;
+              text-transform:uppercase; color:var(--gray); border-bottom:1px solid var(--rule)}
+  .cuerpo{padding:18px 20px 22px}
+
+  .fila{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+  @media (max-width:620px){ .fila{grid-template-columns:1fr} }
+  label{display:block; font-size:12.5px; color:var(--gray); margin-bottom:4px}
+  select,input{
+    width:100%; padding:9px 10px; border:1px solid var(--rule); border-radius:6px;
+    font:inherit; color:var(--navy); background:#fff; outline:none;
+  }
+  select:focus,input:focus{border-color:var(--teal); box-shadow:0 0 0 3px rgba(30,127,120,.12)}
+  input[type=text]{font-variant-numeric:tabular-nums}
+
+  .anio{margin-top:18px; border-top:1px solid var(--rule); padding-top:14px}
+  .anio:first-child{border-top:0; margin-top:0; padding-top:0}
+  .anio h3{margin:0 0 10px; font-size:13px; color:var(--navy); letter-spacing:.3px}
+  .anio h3 span{color:var(--gray); font-weight:400; margin-left:8px}
+  .campos{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 14px}
+  @media (max-width:760px){ .campos{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+  .acciones{display:flex; gap:10px; margin-top:22px; flex-wrap:wrap; align-items:center}
+  button{font:inherit; border-radius:7px; padding:11px 20px; cursor:pointer; border:1px solid transparent}
+  .primario{background:var(--teal); color:#fff; font-weight:600}
+  .primario:hover{background:#186b65}
+  .secundario{background:#fff; color:var(--teal); border-color:var(--teal)}
+  .secundario:hover{background:var(--light)}
+  .nota{font-size:12px; color:var(--gray)}
+
+  .pd{font-size:54px; font-weight:600; line-height:1; letter-spacing:-1px}
+  .pd small{font-size:20px; font-weight:400; color:var(--gray)}
+  .nivel{display:inline-block; margin-left:10px; padding:4px 12px; border-radius:999px;
+         font-size:12.5px; font-weight:600; vertical-align:6px}
+  .n-alto{background:var(--navy); color:#fff}
+  .n-medio{background:var(--mint); color:var(--navy)}
+  .n-bajo{background:var(--light); color:var(--gray); border:1px solid var(--rule)}
+  .sub{font-size:12.5px; color:var(--gray); margin-top:6px}
+
+  .barra{position:relative; height:8px; background:var(--light); border-radius:99px; margin:20px 0 6px}
+  .barra .relleno{position:absolute; inset:0 auto 0 0; background:var(--teal); border-radius:99px}
+  .barra .marca{position:absolute; top:-4px; width:2px; height:16px; background:var(--gray)}
+  .escala{display:flex; justify-content:space-between; font-size:11.5px; color:var(--gray)}
+
+  .drivers{list-style:none; margin:14px 0 0; padding:0}
+  .drivers li{padding:10px 0; border-top:1px solid var(--rule)}
+  .drivers li:first-child{border-top:0; padding-top:4px}
+  .drivers .nombre{font-size:13px; color:var(--navy)}
+  .drivers .valor{font-size:12.5px; color:var(--gray); margin-top:2px}
+  .delta{font-weight:600; color:var(--teal)}
+
+  table{width:100%; border-collapse:collapse; font-size:13px; margin-top:4px}
+  td{padding:6px 0; border-top:1px solid var(--rule)}
+  tr:first-child td{border-top:0}
+  td:last-child{text-align:right; font-variant-numeric:tabular-nums}
+
+  .aviso{margin-top:16px; padding:12px 14px; background:var(--light); border-left:3px solid var(--teal);
+         font-size:12.5px; color:var(--gray); border-radius:0 6px 6px 0}
+  .pie{margin-top:16px; font-size:11.5px; color:var(--gray); line-height:1.5}
+  .error{color:#8c2b2b; font-size:13px; margin-top:12px}
+  .oculto{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Calculadora de riesgo de deterioro financiero</h1>
+  <p>Estima la probabilidad de que una empresa entre en deterioro financiero el año siguiente
+     (EBITDA y flujo de caja libre negativos). Modelo entrenado con el panel SIIS – Supersociedades 2017–2024.</p>
+  <div class="badges">
+    <span class="badge" id="b-modelo">Modelo</span>
+    <span class="badge" id="b-umbral">Umbral</span>
+    <span class="badge" id="b-test">Desempeño en test</span>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>Datos de la empresa</h2>
+    <div class="cuerpo">
+      <div class="fila">
+        <div>
+          <label for="anio">Año de referencia (t)</label>
+          <select id="anio"></select>
+        </div>
+        <div>
+          <label for="sector">Actividad (división CIIU)</label>
+          <select id="sector"></select>
+        </div>
+        <div>
+          <label for="unidad">Unidad de las cifras</label>
+          <select id="unidad">
+            <option value="miles" selected>Miles de pesos</option>
+            <option value="pesos">Pesos</option>
+            <option value="millones">Millones de pesos</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="anios"></div>
+
+      <div class="acciones">
+        <button class="primario" id="calcular">Calcular riesgo</button>
+        <button class="secundario oculto" id="ejemplo">Cargar ejemplo</button>
+        <span class="nota">Escriba las cifras sin separadores de miles.</span>
+      </div>
+      <div class="error oculto" id="error"></div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <h2>Resultado</h2>
+    <div class="cuerpo" id="resultado">
+      <p class="nota">Complete los tres años de estados financieros y pulse <strong>Calcular riesgo</strong>.
+         El modelo necesita la trayectoria: compara el año t con t-1 y t-2, y calcula rachas de tres años.</p>
+    </div>
+  </aside>
+</main>
+
+<script>
+const CAMPOS = [
+  ['activos',      'Activos totales'],
+  ['activos_corr', 'Activos corrientes'],
+  ['pasivos',      'Pasivos totales'],
+  ['pasivos_corr', 'Pasivos corrientes'],
+  ['patrimonio',   'Patrimonio (opcional)'],
+  ['ingresos',     'Ingresos ordinarios'],
+  ['utilidad_neta','Utilidad neta'],
+  ['utilidad_op',  'Utilidad operativa'],
+  ['dya',          'Depreciación y amortización'],
+  ['cfo',          'Flujo de caja operativo'],
+  ['capex_ppe',    'Inversión en PPE'],
+  ['capex_int',    'Inversión en intangibles'],
+];
+
+let ctx = null;
+const $ = (id) => document.getElementById(id);
+function leerNumero(texto) {
+  const limpio = String(texto).replace(/[\s,]/g, '');
+  if (limpio === '') return null;
+  const n = Number(limpio);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function pintarAnios() {
+  const t = Number($('anio').value);
+  const cont = $('anios');
+  const previos = [];
+  cont.querySelectorAll('.anio').forEach((bloque) => {
+    const vals = {};
+    bloque.querySelectorAll('input').forEach((i) => { vals[i.dataset.campo] = i.value; });
+    previos.push(vals);
+  });
+  cont.innerHTML = '';
+  [t - 2, t - 1, t].forEach((anio, idx) => {
+    const bloque = document.createElement('div');
+    bloque.className = 'anio';
+    const etiqueta = idx === 2 ? 'año de referencia' : (idx === 1 ? 'año anterior' : 'dos años antes');
+    bloque.innerHTML = `<h3>Año ${anio}<span>${etiqueta}</span></h3>`;
+    const grid = document.createElement('div');
+    grid.className = 'campos';
+    CAMPOS.forEach(([campo, texto]) => {
+      const div = document.createElement('div');
+      div.innerHTML = `<label for="f-${anio}-${campo}">${texto}</label>
+        <input type="text" inputmode="decimal" id="f-${anio}-${campo}" data-campo="${campo}"
+               data-anio="${anio}" placeholder="0" value="${previos[idx] ? (previos[idx][campo] || '') : ''}">`;
+      grid.appendChild(div);
+    });
+    bloque.appendChild(grid);
+    cont.appendChild(bloque);
+  });
+}
+
+async function cargarContexto() {
+  ctx = await (await fetch('/api/contexto')).json();
+  $('b-modelo').textContent = ctx.nombre_modelo;
+  $('b-umbral').textContent = `Alerta desde ${ctx.umbral_pct.toFixed(1).replace('.', ',')} %`;
+  const test = ctx.metricas.test;
+  $('b-test').textContent = `ROC-AUC ${test.roc_auc.toFixed(3).replace('.', ',')} · PR-AUC ${test.pr_auc.toFixed(3).replace('.', ',')}`;
+
+  const anios = [];
+  for (let a = 2026; a >= 2019; a--) anios.push(a);
+  $('anio').innerHTML = anios.map((a) => `<option value="${a}"${a === 2025 ? ' selected' : ''}>${a}</option>`).join('');
+
+  $('sector').innerHTML = ctx.sectores
+    .map((s) => `<option value="${s.division}" data-codigo="${s.codigo}">${s.etiqueta} (${s.empresas} emp.)</option>`)
+    .join('');
+
+  pintarAnios();
+
+  if (ctx.ejemplos && ctx.ejemplos.length) {
+    $('ejemplo').classList.remove('oculto');
+    $('ejemplo').onclick = () => cargarEjemplo(ctx.ejemplos[0]);
+  }
+}
+
+function cargarEjemplo(ej) {
+  $('anio').value = ej.anio_t;
+  const opcion = ej.division
+    ? [...$('sector').options].find((o) => o.value === ej.division)
+    : [...$('sector').options].find((o) => o.dataset.codigo === ej.ciiu);
+  if (opcion) $('sector').value = opcion.value;
+  $('unidad').value = ej.unidad || 'miles';
+  pintarAnios();
+  ej.anios.forEach((f) => {
+    CAMPOS.forEach(([campo]) => {
+      const input = document.querySelector(`input[data-anio="${f.anio}"][data-campo="${campo}"]`);
+      if (input) input.value = f[campo] === null || f[campo] === undefined ? '' : f[campo];
+    });
+  });
+  $('resultado').innerHTML = '<p class="nota">Ejemplo cargado. Pulse <strong>Calcular riesgo</strong>.</p>';
+}
+
+function recolectar() {
+  const t = Number($('anio').value);
+  const ciiu = $('sector').selectedOptions[0].dataset.codigo;
+  const anios = [];
+  const errores = [];
+  [t - 2, t - 1, t].forEach((anio) => {
+    const fila = { anio, ciiu_2d: ciiu };
+    CAMPOS.forEach(([campo, texto]) => {
+      const input = document.querySelector(`input[data-anio="${anio}"][data-campo="${campo}"]`);
+      const valor = leerNumero(input.value);
+      if (Number.isNaN(valor)) errores.push(`${texto} (${anio}) no es un número.`);
+      fila[campo] = valor;
+    });
+    anios.push(fila);
+  });
+  return { anio_t: t, ciiu, unidad: $('unidad').value, anios, errores };
+}
+
+const fmt = (v, dec = 1) => v === null || v === undefined ? '—'
+  : Number(v).toLocaleString('es-CO', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+function pintarResultado(r) {
+  const clase = { Alto: 'n-alto', Medio: 'n-medio', Bajo: 'n-bajo' }[r.nivel] || 'n-bajo';
+  const drivers = r.drivers.length
+    ? `<ul class="drivers">${r.drivers.map((d) => `
+        <li>
+          <div class="nombre">${d.nombre}</div>
+          <div class="valor">su probabilidad pasaría a <strong>${fmt(d.pd_alt)} %</strong>
+            <span class="delta">(${d.delta > 0 ? '+' : ''}${fmt(d.delta)} pp)</span></div>
+        </li>`).join('')}</ul>`
+    : '<p class="nota">No se pudieron calcular escenarios de sensibilidad.</p>';
+
+  const ind = r.indicadores;
+  $('resultado').innerHTML = `
+    <div class="pd">${fmt(r.pd)}<small> %</small><span class="nivel ${clase}">Riesgo ${r.nivel.toLowerCase()}</span></div>
+    <div class="sub">Probabilidad estimada de deterioro en ${Number($('anio').value) + 1}.
+      Semáforo actual: <strong>${r.semaforo}</strong>.</div>
+
+    <div class="barra">
+      <div class="relleno" style="width:${Math.min(100, Math.max(2, r.pd))}%"></div>
+      <div class="marca" style="left:${Math.min(100, r.umbral)}%"></div>
+    </div>
+    <div class="escala"><span>0 %</span><span>alerta: ${fmt(r.umbral)} %</span><span>100 %</span></div>
+    <div class="sub">Percentil ${fmt(r.percentil, 0)} del panel: ${r.percentil >= 50 ? 'más riesgosa que' : 'menos riesgosa que'}
+      el ${fmt(r.percentil, 0)} % de las empresas observadas.</div>
+
+    <h3 style="font-size:13px; margin:20px 0 2px; letter-spacing:.3px">Qué mueve el resultado</h3>
+    ${drivers}
+
+    <h3 style="font-size:13px; margin:20px 0 6px; letter-spacing:.3px">Indicadores del año ${Number($('anio').value)}</h3>
+    <table>
+      <tr><td>Margen EBITDA</td><td>${fmt(ind.margen_ebitda)} %</td></tr>
+      <tr><td>ROA</td><td>${fmt(ind.roa)} %</td></tr>
+      <tr><td>Apalancamiento (pasivos/activos)</td><td>${fmt(ind.apalancamiento)} %</td></tr>
+      <tr><td>Razón corriente</td><td>${fmt(ind.razon_corriente, 2)}</td></tr>
+      <tr><td>Flujo de caja libre / activos</td><td>${fmt(ind.fcl_activos)} %</td></tr>
+      <tr><td>Años con EBITDA negativo (últimos 3)</td><td>${ind.anios_ebitda_neg}</td></tr>
+      <tr><td>Años con FCL negativo (últimos 3)</td><td>${ind.anios_fcl_neg}</td></tr>
+      <tr><td>Tamaño (tercil del panel)</td><td>${ind.tamano}</td></tr>
+    </table>
+
+    <div class="aviso">Mide <strong>deterioro financiero</strong>, no insolvencia legal: la etiqueta del modelo es
+      “EBITDA y flujo de caja libre negativos en t+1”. Con el umbral de alerta, cerca del
+      ${fmt(r.metricas.test.precision * 100, 0)} % de las empresas marcadas están efectivamente en deterioro al año siguiente.</div>
+
+    <div class="pie">Entrenado con ${Number(r.metricas.test.n).toLocaleString('es-CO')} empresas del año de prueba
+      (${r.metricas.test.positivos} con deterioro). Recall ${fmt(r.metricas.test.recall * 100)} %,
+      precisión ${fmt(r.metricas.test.precision * 100)} %. Las sensibilidades de “qué mueve el resultado” se calculan
+      recalculando el modelo con un indicador llevado a un valor de referencia; no son valores SHAP.</div>
+  `;
+}
+
+async function calcular() {
+  const datos = recolectar();
+  const err = $('error');
+  err.classList.add('oculto');
+  if (datos.errores.length) {
+    err.textContent = datos.errores.slice(0, 3).join(' ');
+    err.classList.remove('oculto');
+    return;
+  }
+  const faltan = datos.anios.some((f) => f.activos === null || f.ingresos === null);
+  if (faltan) {
+    err.textContent = 'Cada año necesita al menos activos totales e ingresos ordinarios.';
+    err.classList.remove('oculto');
+    return;
+  }
+  $('calcular').disabled = true;
+  $('calcular').textContent = 'Calculando…';
+  try {
+    const resp = await fetch('/api/predecir', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos),
+    });
+    const out = await resp.json();
+    if (!resp.ok) throw new Error(out.error || 'Error del servidor');
+    pintarResultado(out);
+  } catch (e) {
+    err.textContent = e.message;
+    err.classList.remove('oculto');
+  } finally {
+    $('calcular').disabled = false;
+    $('calcular').textContent = 'Calcular riesgo';
+  }
+}
+
+$('anio').addEventListener('change', pintarAnios);
+$('calcular').addEventListener('click', calcular);
+cargarContexto();
+</script>
+</body>
+</html>
