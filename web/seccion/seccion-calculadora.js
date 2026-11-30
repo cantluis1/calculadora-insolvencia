@@ -230,8 +230,8 @@
     $('crs-resultado').innerHTML =
       '<div class="crs-pd">' + fmt(r.pd) + '<small> %</small>'
         + '<span class="crs-chip ' + chip + '">Riesgo ' + r.nivel.toLowerCase() + '</span></div>'
-      + '<div class="crs-sub">Probabilidad estimada de deterioro en ' + (t + 1)
-        + '. Semáforo actual: <strong>' + r.semaforo + '</strong>.</div>'
+      + '<div class="crs-sub">Estimación para ' + (t + 1)
+        + ' · semáforo histórico de ' + t + ' (EBITDA o flujo de caja libre negativo): <strong>' + r.semaforo + '</strong>.</div>'
 
       + '<div class="crs-barra">'
         + '<div class="crs-barra-relleno" style="width:' + ancho + '%"></div>'
