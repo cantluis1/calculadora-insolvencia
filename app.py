@@ -323,6 +323,10 @@ class Handler(BaseHTTPRequestHandler):
         if ruta in ('/', '/index.html'):
             # La raíz muestra el sitio con la calculadora nueva (web/sitio).
             self._redirigir('/sitio/')
+        elif ruta in ('/sitio', '/seccion'):
+            # Sin la barra final las rutas relativas del HTML (static/...) se
+            # resolverian contra la raiz del dominio y el sitio saldria sin CSS.
+            self._redirigir(ruta + '/')
         elif ruta == '/api/contexto':
             self._json(200, contexto())
         elif ruta.startswith('/seccion') or ruta.startswith('/sitio'):
