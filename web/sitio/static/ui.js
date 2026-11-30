@@ -1,9 +1,16 @@
 "use strict";
 
-// Solo interacciones de diseño. No calcula FCL ni riesgo, no llama APIs,
-// no almacena información y no envía el formulario de contacto.
+// Solo interacciones de diseño. No calcula FCL ni riesgo y no llama a la API;
+// el formulario de contacto abre el correo del visitante hacia el proyecto.
 const toast = document.getElementById("toast");
 let toastTimer;
+
+// Flechas en SVG: en iOS los caracteres de flecha se dibujan como emojis de
+// color y cambian el aspecto de los botones.
+const ICONO_FLECHA_DERECHA =
+  '<svg class="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></svg>';
+const ICONO_FLECHA_NE =
+  '<svg class="icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M10 7h7v7" /></svg>';
 
 function showNotice(message) {
   toast.textContent = message;
@@ -173,7 +180,7 @@ function setHeroMessage(state) {
   const label = isQuestion ? "Descúbrelo aquí" : "Acerca del proyecto";
   heroCta.href = isQuestion ? "#calculadora" : "#about";
   heroCtaLabel.textContent = label;
-  heroCtaArrow.textContent = isQuestion ? "↗" : "→";
+  heroCtaArrow.innerHTML = isQuestion ? ICONO_FLECHA_NE : ICONO_FLECHA_DERECHA;
   heroCta.setAttribute("aria-label", label);
   heroCta.removeAttribute("hidden");
   heroCta.classList.add("is-visible");
@@ -216,11 +223,36 @@ document.addEventListener("visibilitychange", () => {
   else syncHeroCycle();
 });
 
-// Este formulario es únicamente visual; no muestra un éxito de envío ficticio.
+// El sitio no tiene servidor de correo: el formulario arma la consulta y la
+// abre en la aplicación de correo del visitante, dirigida al correo del proyecto.
+const CORREO_CONTACTO = "cantilloluis@uninorte.edu.co";
+
 document.getElementById("contact-form").addEventListener("submit", (event) => {
   event.preventDefault();
+  const datos = new FormData(event.currentTarget);
+  const campo = (nombre) => String(datos.get(nombre) || "").trim();
+
+  const nombre = campo("name") || "Sin nombre";
+  const empresa = campo("company") || "No indicada";
+  const correo = campo("email") || "No indicado";
+  const mensaje = campo("message") || "(sin mensaje)";
+
+  const asunto = `Consulta desde la web — ${nombre}`;
+  const cuerpo = [
+    `Nombre: ${nombre}`,
+    `Empresa: ${empresa}`,
+    `Correo: ${correo}`,
+    "",
+    "Consulta:",
+    mensaje,
+  ].join("\n");
+
+  window.location.href =
+    `mailto:${CORREO_CONTACTO}` +
+    `?subject=${encodeURIComponent(asunto)}` +
+    `&body=${encodeURIComponent(cuerpo)}`;
   showNotice(
-    "Este es el diseño del formulario. No se ha enviado ninguna consulta.",
+    `Se abrió tu correo con la consulta lista para enviar a ${CORREO_CONTACTO}.`,
   );
 });
 

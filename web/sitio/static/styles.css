@@ -1213,6 +1213,20 @@ textarea::placeholder {
   text-align: center;
   margin-top: 12px;
 }
+
+/* Flechas dibujadas en SVG: se ven igual en iOS, Android y escritorio, sin
+   los emojis de color que el sistema pone a los caracteres de flecha. */
+.icon-arrow {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.125em;
+}
 .result-panel {
   text-align: center;
   padding: 30px 29px 26px;
