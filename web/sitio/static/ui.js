@@ -116,24 +116,48 @@ function setActiveNavLink(activeLink) {
   }
 }
 
+// Un mismo desplazamiento para el menú y para el enlace del hero: lleva el
+// titular de la calculadora justo bajo la barra fija. La posición se calcula a
+// mano porque el salto nativo del navegador se quedaba a medio camino en móvil.
+function irACalculadora() {
+  const calculatorHeading = document.querySelector(
+    "#calculadora .section-heading h2",
+  );
+  if (!calculatorHeading) return;
+
+  if (window.location.hash !== "#calculadora") {
+    window.history.pushState(null, "", "#calculadora");
+  }
+
+  const margen = parseFloat(
+    getComputedStyle(document.documentElement).scrollPaddingTop,
+  ) || 0;
+  const destino = Math.max(
+    calculatorHeading.getBoundingClientRect().top + window.scrollY - margen,
+    0,
+  );
+  const inicio = window.scrollY;
+  const suave = !reducedMotion.matches;
+
+  window.scrollTo({ top: destino, behavior: suave ? "smooth" : "instant" });
+
+  // Si el navegador ignora el desplazamiento suave, se baja del todo sin animar.
+  if (suave) {
+    setTimeout(() => {
+      if (Math.abs(window.scrollY - inicio) < 8) {
+        window.scrollTo({ top: destino, behavior: "instant" });
+      }
+    }, 350);
+  }
+}
+
 for (const link of navLinks) {
   link.addEventListener("click", (event) => {
     setActiveNavLink(link);
     if (link.getAttribute("href") !== "#calculadora") return;
 
-    const calculatorHeading = document.querySelector(
-      "#calculadora .section-heading h2",
-    );
-    if (!calculatorHeading) return;
-
     event.preventDefault();
-    if (window.location.hash !== "#calculadora") {
-      window.history.pushState(null, "", "#calculadora");
-    }
-    calculatorHeading.scrollIntoView({
-      behavior: reducedMotion.matches ? "auto" : "smooth",
-      block: "start",
-    });
+    irACalculadora();
   });
 }
 
@@ -187,6 +211,16 @@ function setHeroMessage(state) {
   heroCta.removeAttribute("aria-hidden");
   heroCta.removeAttribute("tabindex");
 }
+
+// «Descúbrelo aquí» baja a la calculadora como el enlace del menú.
+heroCta.addEventListener("click", (event) => {
+  if (heroCta.getAttribute("href") !== "#calculadora") return;
+  event.preventDefault();
+  setActiveNavLink(
+    navLinks.find((link) => link.getAttribute("href") === "#calculadora"),
+  );
+  irACalculadora();
+});
 
 function stopHeroCycle() {
   clearTimeout(heroCycleTimer);
