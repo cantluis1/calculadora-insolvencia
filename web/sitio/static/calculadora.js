@@ -754,10 +754,14 @@
     chip.textContent = estilo.texto;
     chip.dataset.state = estiloKey;
 
+    // El semáforo mira el año observado; la probabilidad mira el siguiente.
+    // Se nombran por separado para que uno no parezca contradecir al otro.
     $("result-caption").textContent =
-      "Probabilidad estimada de deterioro en " +
+      "Estimación para " +
       (t + 1) +
-      " · semáforo actual: " +
+      " · semáforo histórico de " +
+      t +
+      " (EBITDA o flujo de caja libre negativo): " +
       r.semaforo +
       ".";
 
